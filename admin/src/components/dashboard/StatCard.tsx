@@ -1,0 +1,37 @@
+import { LucideIcon } from 'lucide-react';
+
+interface StatCardProps {
+  title: string;
+  value: string | number;
+  change?: string;
+  changeType?: 'positive' | 'negative' | 'neutral';
+  icon: LucideIcon;
+  gradient: string;
+}
+
+export function StatCard({ title, value, change, changeType = 'neutral', icon: Icon, gradient }: StatCardProps) {
+  const changeColors = {
+    positive: 'text-green-600 dark:text-green-400',
+    negative: 'text-red-600 dark:text-red-400',
+    neutral: 'text-gray-600 dark:text-gray-400',
+  };
+
+  return (
+    <div className="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-shadow">
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{title}</p>
+          <p className="text-3xl font-bold text-gray-900 dark:text-white mt-2">{value}</p>
+          {change && (
+            <p className={`text-sm mt-2 ${changeColors[changeType]}`}>
+              {change}
+            </p>
+          )}
+        </div>
+        <div className={`w-12 h-12 rounded-lg ${gradient} flex items-center justify-center`}>
+          <Icon size={24} className="text-white" />
+        </div>
+      </div>
+    </div>
+  );
+}
